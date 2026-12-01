@@ -1,5 +1,8 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Flux-Frontiers/waverider/main/assets/waverider_banner.png" alt="WaveRider" width="720"/>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Flux-Frontiers/waverider/main/assets/waverider_banner.png">
+    <img src="https://raw.githubusercontent.com/Flux-Frontiers/waverider/main/assets/waverider_banner_paper.png" alt="WaveRider" width="720"/>
+  </picture>
 </p>
 
 [![Python](https://img.shields.io/badge/python-3.12-blue.svg)](https://www.python.org/)

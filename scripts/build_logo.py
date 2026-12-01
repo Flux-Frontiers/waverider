@@ -19,6 +19,9 @@ Writes:
   mark (1024 px PNG)
 - ``assets/waverider_icon.svg``: the mark reduced for 64 px and below
 - ``assets/waverider_banner.svg`` and ``assets/waverider_banner.png``
+- ``assets/waverider_logo_paper.{svg,png}`` and
+  ``assets/waverider_banner_paper.{svg,png}``: the mark and banner in the paper
+  inks, for light-mode pages
 """
 
 import importlib.util
@@ -150,6 +153,17 @@ def border(w: float, h: float, inset: float, c: float, heavy: float) -> str:
     return "".join(out)
 
 
+def role(name: str, body: str, on: bool) -> str:
+    """Mark ``body`` as the frame, name or part line for ``at.paper``.
+
+    :param name: ``frame``, ``name`` or ``part``.
+    :param body: The SVG elements of that role.
+    :param on: Wrap only when drawing for paper, so the obsidian files keep
+        their bytes.
+    """
+    return f'<g data-role="{name}">{body}</g>' if on else body
+
+
 def svg(w: int, h: int, title: str, body: str) -> str:
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">'
@@ -158,13 +172,17 @@ def svg(w: int, h: int, title: str, body: str) -> str:
     )
 
 
-def mark(display, mono) -> str:
-    """512 square mark: the manifold, the name and the part line beneath."""
-    body = border(512, 512, 10, 26, 5) + manifold()
+def mark(display, mono, paper: bool = False) -> str:
+    """512 square mark: the manifold, the name and the part line beneath.
+
+    :param paper: Draw it in the paper inks.
+    """
+    body = role("frame", border(512, 512, 10, 26, 5), paper) + manifold()
     size = min(40, 40 * 400 / display.width(NAME, 40, 0.2))
-    body += display.path(NAME, 256, 430, size, 0.2, "middle", GOLD)
-    body += mono.path(PART, 256, 462, 13.5, 0.3, "middle", MINT)
-    return svg(512, 512, "WaveRider mark, Art Techno", body)
+    body += role("name", display.path(NAME, 256, 430, size, 0.2, "middle", GOLD), paper)
+    body += role("part", mono.path(PART, 256, 462, 13.5, 0.3, "middle", MINT), paper)
+    out = svg(512, 512, "WaveRider mark, Art Techno", body)
+    return at.paper(out) if paper else out
 
 
 def icon() -> str:
@@ -173,14 +191,16 @@ def icon() -> str:
     return svg(64, 64, "WaveRider icon, Art Techno", body + manifold_small())
 
 
-def banner(display, mono) -> str:
+def banner(display, mono, paper: bool = False) -> str:
     """1280 x 320 banner: the manifold left, the name and part line right.
 
     The name is set as large as the room right of the manifold allows, and the
     pair is centered on the banner's height.
+
+    :param paper: Draw it in the paper inks.
     """
     s = 0.78
-    body = border(1280, 320, 10, 18, 3)
+    body = role("frame", border(1280, 320, 10, 18, 3), paper)
     body += f'<g transform="translate({f(230 - 256 * s)} {f(160 - 210 * s)}) scale({s})">{manifold()}</g>'
     cx, room, gap = 820, 760, 34
     size = min(120, 120 * room / display.width(NAME, 120, 0.2))
@@ -188,9 +208,10 @@ def banner(display, mono) -> str:
     cap = display.cap * size / display.upm
     pcap = mono.cap * part / mono.upm
     base = (320 - (cap + gap + pcap)) / 2 + cap
-    body += display.path(NAME, cx, base, size, 0.2, "middle", GOLD)
-    body += mono.path(PART, cx, base + gap + pcap, part, 0.3, "middle", MINT)
-    return svg(1280, 320, "WaveRider banner, Art Techno", body)
+    body += role("name", display.path(NAME, cx, base, size, 0.2, "middle", GOLD), paper)
+    body += role("part", mono.path(PART, cx, base + gap + pcap, part, 0.3, "middle", MINT), paper)
+    out = svg(1280, 320, "WaveRider banner, Art Techno", body)
+    return at.paper(out) if paper else out
 
 
 def render(src: Path, out: Path, w: int, h: int) -> None:
@@ -231,9 +252,15 @@ def main() -> None:
     mark_svg.write_text(mark(display, mono))
     icon_svg.write_text(icon())
     banner_svg.write_text(banner(display, mono))
+    mark_paper = assets / "waverider_logo_paper.svg"
+    banner_paper = assets / "waverider_banner_paper.svg"
+    mark_paper.write_text(mark(display, mono, paper=True))
+    banner_paper.write_text(banner(display, mono, paper=True))
 
     render(mark_svg, mark_svg.with_suffix(".png"), 1024, 1024)
     render(banner_svg, banner_svg.with_suffix(".png"), 2560, 640)
+    render(mark_paper, mark_paper.with_suffix(".png"), 1024, 1024)
+    render(banner_paper, banner_paper.with_suffix(".png"), 2560, 640)
 
 
 if __name__ == "__main__":
