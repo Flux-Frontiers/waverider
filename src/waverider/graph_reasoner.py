@@ -981,7 +981,7 @@ def graph_from_disulfides(sslist, edge_threshold: float = 10.0) -> KnowledgeGrap
     graph = KnowledgeGraph(ndim=5, name="disulfide_torsion")
 
     for ss in sslist:
-        node_id = f"{ss.pdb_id}_{ss.proximal}_{ss.distal}"
+        node_id = f"{ss.pdb_id}_{ss.proximal}{ss.proximal_chain}_{ss.distal}{ss.distal_chain}"
         embedding = np.array(ss.torsion_array, dtype="d")
         graph.add_node(node_id, embedding, node=ss)
 

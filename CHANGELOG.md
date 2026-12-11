@@ -16,6 +16,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   writes the PNGs. The README shows the banner at the top, by absolute raw
   URL so PyPI shows it too. No code changes.
 
+### Fixed
+
+- **`graph_from_disulfides` keeps bonds that differ only by chain.** It named
+  a bond by its PDB id and residue numbers, so 8,701 of proteusPy's 175,277
+  bonds had no node of their own. The key now carries the chains, as in
+  `2q7q_75D_140D`, and matches proteusPy's database id.
+
 ## [0.16.3] - 2026-11-02
 
 ### Security
