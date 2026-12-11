@@ -1,5 +1,7 @@
 """Tests for graph_reasoner: distance functions, KnowledgeGraph, discoverers, and GraphReasoner."""
 
+from types import SimpleNamespace
+
 import numpy as np
 import pytest
 from numpy.testing import assert_allclose
@@ -15,6 +17,7 @@ from waverider.graph_reasoner import (
     TargetSteering,
     angular_distance,
     euclidean_distance,
+    graph_from_disulfides,
 )
 
 # ---------------------------------------------------------------------------
@@ -308,3 +311,27 @@ class TestSemanticEdge:
     def test_default_edge_type(self):
         edge = SemanticEdge("x", "y", weight=0.5)
         assert edge.edge_type == "semantic"
+
+
+# ---------------------------------------------------------------------------
+# graph_from_disulfides
+# ---------------------------------------------------------------------------
+
+
+class TestGraphFromDisulfides:
+    def test_bonds_differing_only_by_chain_are_separate_nodes(self):
+        pair = [
+            SimpleNamespace(
+                pdb_id="1abc",
+                proximal=26,
+                proximal_chain=chain,
+                distal=84,
+                distal_chain=chain,
+                torsion_array=np.full(5, -60.0),
+            )
+            for chain in "AB"
+        ]
+        graph = graph_from_disulfides(pair)
+        for key, ss in zip(["1abc_26A_84A", "1abc_26B_84B"], pair):
+            assert graph.get_node(key) is ss
+        assert len(graph) == 2
