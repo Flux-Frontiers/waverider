@@ -59,7 +59,7 @@ classifiers = [
 requires-python = ">=3.12,<3.13"
 dependencies = [
     "numpy>=1.26,<2",
-    "turtlend>=0.1.1",
+    "turtlend>=0.1.2",
     # Holographic output, split out of this package at 0.13.0.  Core is
     # numpy + pillow only; the PyVista backend comes in via the viz group.
     # >=0.4.0 unmarked, per the fleet standard: 0.4.0 widened requires-python

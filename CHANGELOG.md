@@ -27,13 +27,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- **Fleet packages current.** The lock moves turtlend 0.1.1 to 0.1.2 and
-  proteuspy, for the `bench` extra, 0.100.6 to 0.102.0.
+- **Fleet packages current.** The `turtlend` floor goes from `>=0.1.1` to
+  `>=0.1.2`. The lock moves turtlend to 0.1.2 and proteuspy, for the `bench`
+  extra, from 0.100.6 to 0.102.0.
 
 ### Security
 
 - **Lock patched for 35 Dependabot alerts:** filelock 4.5.0 (30), soupsieve
-  4.1.4 (4, 2 high) and tornado 6.6.2 (1). No floor changes.
+  4.1.4 (4, 2 high) and tornado 6.6.2 (1).
 
 ## [0.16.3] - 2026-11-02
 

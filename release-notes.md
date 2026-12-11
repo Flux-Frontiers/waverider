@@ -13,8 +13,8 @@ residue numbers, so the same bond in two chains of a structure was one node. In
 proteusPy's full database, 8,701 of 175,277 bonds had no node of their own. The
 key is now proteusPy's database id, such as `2q7q_75D_140D`.
 
-**The lock is refreshed.** It moves filelock, soupsieve and tornado past every
-open Dependabot alert. No dependency floor changes.
+**Dependencies are current.** The turtlend floor is now 0.1.2. The lock moves
+filelock, soupsieve and tornado past every open Dependabot alert.
 
 **WaveRider has a logo.** The README now opens with its banner.
 

@@ -7152,4 +7152,4 @@ bench = ["proteuspy"]
 [metadata]
 lock-version = "2.1"
 python-versions = ">=3.12,<3.13"
-content-hash = "b5babd436d0a49f1450ddd598a1486ea36c8c52978ddec89dcc6a98fce8a11ae"
+content-hash = "ca65c32d1d07377d12a4d5ea21e91ff9c1aedb27d794d8d6808f26bec576d894"
