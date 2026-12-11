@@ -4381,15 +4381,15 @@ files = [
 
 [[package]]
 name = "proteuspy"
-version = "0.102.0"
+version = "0.103.0"
 description = "proteusPy - Protein Structure Analysis and Modeling Tools"
 optional = true
 python-versions = "<3.14,>=3.12"
 groups = ["main"]
 markers = "extra == \"bench\""
 files = [
-    {file = "proteuspy-0.102.0-py3-none-any.whl", hash = "sha256:482319f10cfd7677736145a63f7906d3f2f301deb5e8da68320b36963e3ccdc4"},
-    {file = "proteuspy-0.102.0.tar.gz", hash = "sha256:a78027f2659062d4ee9127ae93cb91226a9503f2d2acd368543ec05d63cc0729"},
+    {file = "proteuspy-0.103.0-py3-none-any.whl", hash = "sha256:d98fa33ec8d5996fa235ba364c05093b35d97dd692fef6af55427742310b7685"},
+    {file = "proteuspy-0.103.0.tar.gz", hash = "sha256:24fe5a21e1827a9cc43823e6dc82eb9e500e63ee8471b2a9b355d8e6fd2c409c"},
 ]
 
 [package.dependencies]
@@ -4418,7 +4418,7 @@ seaborn = "0.13.2"
 setuptools = ">=84.1.0"
 tabulate = "*"
 tqdm = "4.67.0"
-turtlend = ">=0.1.1"
+turtlend = ">=0.1.2"
 urllib3 = ">=2.8.0"
 wheel = "*"
 

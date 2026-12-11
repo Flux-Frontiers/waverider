@@ -29,7 +29,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **Fleet packages current.** The `turtlend` floor goes from `>=0.1.1` to
   `>=0.1.2`. The lock moves turtlend to 0.1.2 and proteuspy, for the `bench`
-  extra, from 0.100.6 to 0.102.0.
+  extra, from 0.100.6 to 0.103.0.
 
 ### Security
 
