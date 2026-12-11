@@ -25,6 +25,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   bonds had no node of their own. The key now carries the chains, as in
   `2q7q_75D_140D`, and matches proteusPy's database id.
 
+### Changed
+
+- **Fleet packages current.** The lock moves turtlend 0.1.1 to 0.1.2 and
+  proteuspy, for the `bench` extra, 0.100.6 to 0.102.0.
+
 ### Security
 
 - **Lock patched for 35 Dependabot alerts:** filelock 4.5.0 (30), soupsieve

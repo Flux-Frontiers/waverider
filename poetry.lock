@@ -4381,15 +4381,15 @@ files = [
 
 [[package]]
 name = "proteuspy"
-version = "0.100.6"
+version = "0.102.0"
 description = "proteusPy - Protein Structure Analysis and Modeling Tools"
 optional = true
 python-versions = "<3.14,>=3.12"
 groups = ["main"]
 markers = "extra == \"bench\""
 files = [
-    {file = "proteuspy-0.100.6-py3-none-any.whl", hash = "sha256:9fdafe46779e4518cb765749d5f709da9aeabd0462fb880e2a5ba874ac3a5d85"},
-    {file = "proteuspy-0.100.6.tar.gz", hash = "sha256:51744d8cdd5fdb344b521debf21d164ec4297c877d7bc5cfc5154e9b06e44374"},
+    {file = "proteuspy-0.102.0-py3-none-any.whl", hash = "sha256:482319f10cfd7677736145a63f7906d3f2f301deb5e8da68320b36963e3ccdc4"},
+    {file = "proteuspy-0.102.0.tar.gz", hash = "sha256:a78027f2659062d4ee9127ae93cb91226a9503f2d2acd368543ec05d63cc0729"},
 ]
 
 [package.dependencies]
@@ -4402,7 +4402,7 @@ networkx = "*"
 numpy = "*"
 pandas = "*"
 param = ">=2.0.0"
-pillow = ">=12.3.0"
+pillow = ">=13.0.0"
 plotly = ">=5.14.0"
 plotly-express = "0.4.1"
 psutil = "*"
@@ -4415,7 +4415,7 @@ rich = "*"
 scikit-learn = "*"
 scipy = "1.14.1"
 seaborn = "0.13.2"
-setuptools = "*"
+setuptools = ">=84.1.0"
 tabulate = "*"
 tqdm = "4.67.0"
 turtlend = ">=0.1.1"
@@ -6470,14 +6470,14 @@ tutorials = ["matplotlib", "pandas", "tabulate"]
 
 [[package]]
 name = "turtlend"
-version = "0.1.1"
+version = "0.1.2"
 description = "A turtle that carries its own orthonormal frame through 3- or N-dimensional space"
 optional = false
 python-versions = "<3.14,>=3.12"
 groups = ["main"]
 files = [
-    {file = "turtlend-0.1.1-py3-none-any.whl", hash = "sha256:f712e638eb7bd9d2efd7ead4756e6eaf1069d8d8472696728b011c90b33c7226"},
-    {file = "turtlend-0.1.1.tar.gz", hash = "sha256:12e3d1edda9ba63b3d3b0a5f9573aac767f16d7f44c092f7efc2fc39f7a1c874"},
+    {file = "turtlend-0.1.2-py3-none-any.whl", hash = "sha256:2be9d28a5d0c48ebdc0c58dce61c2fd261702facd4e44e57efce028f82ccd808"},
+    {file = "turtlend-0.1.2.tar.gz", hash = "sha256:d17408b93a43a6ebeb973c1d2108b8ee90fafcb8a437b527ce94096a6aa08b0f"},
 ]
 
 [package.dependencies]
