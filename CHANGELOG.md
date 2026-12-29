@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.17.1] - 2026-12-29
+
+### Changed
+
+- **Lock on transformers 5.27.1**, for the benchmarks. No code changes, and
+  the package's own requirements are the same.
+
+### Security
+
+- **Lock patched for 4 Dependabot alerts:** httpx2 2.18.4 (3, 1 high) and
+  httpcore2 2.18.4 (1 high), both through huggingface-hub in the benchmarks
+  group.
+
 ## [0.17.0] - 2026-12-10
 
 ### Added
