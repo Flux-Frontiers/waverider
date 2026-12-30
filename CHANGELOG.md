@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Security
+
+- **pyarrow 26.0.1** in the lock, for CVE-2026-111497 (critical), a flaw in
+  the Brotli decoder it carries, fixed in 26.0.1. proteusPy and Streamlit
+  bring it in, for the benchmarks and the viewer.
+
+### Changed
+
+- **numpy 2 is allowed.** The requirement goes from `numpy>=1.26,<2` to
+  `numpy>=1.26,<3`, and the lock moves from 1.26.4 to 2.2.6. The fixed
+  pyarrow needs numpy 2, so the `bench` extra could not use it before.
+
 ## [0.17.1] - 2026-12-29
 
 ### Changed
