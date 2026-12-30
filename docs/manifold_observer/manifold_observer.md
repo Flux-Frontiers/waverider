@@ -233,11 +233,11 @@ The observer can:
 
 ### 5.3 Integration with the DisulfideTree
 
-The DisulfideTree organizes disulfides into a four-level hierarchy (binary → quadrant → sextant → octant) based on their torsion angles. Each level refines the classification. The ManifoldObserver adds a *geometric* view of this hierarchy:
+The DisulfideTree organizes disulfides into a three-level hierarchy (binary → quadrant → octant) based on their torsion angles. Each level refines the classification. The ManifoldObserver adds a *geometric* view of this hierarchy:
 
 - At the binary level, the observer sees broad valleys in the 5D surface — large regions of similar conformation
 - At the quadrant level, sub-valleys become visible — the ridges between them are curvature peaks
-- At the sextant and octant levels, the fine structure emerges — small pockets in the surface where specific torsion-angle combinations cluster
+- At the octant level, the fine structure emerges — small pockets in the surface where specific torsion-angle combinations cluster
 
 The tree tells you *what* the classes are. The observer shows you *where* they are and *what shape* they have on the manifold.
 
