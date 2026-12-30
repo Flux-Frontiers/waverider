@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Removed
+
+- `.mcp.json.template` and `scripts/setup-mcp.sh`. The Claude Code plugins start
+  the PyCodeKG and DocKG servers.
+
+### Fixed
+
+- The manifold observer guide describes `DisulfideTree` as proteusPy has built
+  it since 0.102.0: binary > quadrant > octant, without a sextant level.
+
 ## [0.17.2] - 2026-12-29
 
 ### Security
