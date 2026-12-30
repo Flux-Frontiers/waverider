@@ -22,6 +22,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   pyarrow needs numpy 2, so the `bench` extra could not use it before.
 - The lock carries quiltwright 0.17.1.
 
+### Removed
+
+- PyVista's `jupyter` extra from the `viz` group. Nothing here uses it, and it
+  brought in 76 packages, among them bleach, which has an open alert
+  (GHSA-g75f-g53v-794x) and no fixed version.
+
 ## [0.17.1] - 2026-12-29
 
 ### Changed

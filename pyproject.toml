@@ -158,7 +158,7 @@ optional = true
 #   Web app        : manifold_voxel_app.py  (Streamlit + Plotly)
 # Install with: poetry install --with viz
 # Full install  : poetry install --with benchmarks,viz
-pyvista   = { version = ">=0.47.3", extras = ["jupyter"] }
+pyvista   = ">=0.47.3"
 scipy     = ">=1.11"
 streamlit = ">=1.35"
 plotly    = ">=6.0"

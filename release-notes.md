@@ -14,6 +14,11 @@ critical flaw (CVE-2026-111497). The fixed version needs numpy 2, so the old
 limit kept it from working beside WaveRider. proteusPy, in the `bench` extra,
 brings pyarrow in.
 
+**A smaller setup for working on the viewer.** The `viz` dependency group no
+longer installs Jupyter, which nothing here used. That removes 76 packages,
+among them bleach, which has an open security alert and no fixed version. The
+viewer works as before.
+
 ## Upgrading
 
 Upgrade with `pip install -U waverider`. If you use the `bench` extra, also run
