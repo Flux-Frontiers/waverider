@@ -41,7 +41,7 @@ packages = [{include = "waverider", from = "src"}]
 # ---------------------------------------------------------------------------
 [project]
 name = "waverider"
-version = "0.17.1"
+version = "0.17.2"
 description = "Manifold-aware geometric ML stack: TurtleND, ManifoldWalker, ManifoldModel, ManifoldObserver"
 readme = "README.md"
 license = "Elastic-2.0"
@@ -158,7 +158,7 @@ optional = true
 #   Web app        : manifold_voxel_app.py  (Streamlit + Plotly)
 # Install with: poetry install --with viz
 # Full install  : poetry install --with benchmarks,viz
-pyvista   = { version = ">=0.47.3", extras = ["jupyter"] }
+pyvista   = ">=0.47.3"
 scipy     = ">=1.11"
 streamlit = ">=1.35"
 plotly    = ">=6.0"

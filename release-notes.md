@@ -1,24 +1,28 @@
-# Release Notes -- v0.17.1
+# Release Notes -- v0.17.2
 
 > Released: 2026-12-29
 
-A maintenance release. The code and the package's requirements are the same as
-in 0.17.0. What changes is the set of versions the repository develops, tests
-and benchmarks with.
+WaveRider now works with numpy 2, which the security fix for pyarrow needs.
 
 ## What changed
 
-**The lock closes four security alerts.** httpx2 and httpcore2 move to 2.18.4,
-past two high alerts and two medium ones. Both come in through huggingface-hub,
-which only the benchmarks use, so a plain `pip install waverider` never had
-them. The lock also moves transformers to 5.27.1.
+**numpy 2 is allowed.** The requirement was `numpy>=1.26,<2` and is now
+`numpy>=1.26,<3`. All 365 tests pass on numpy 2.2.6. The code does not change.
 
-One alert stays open: Pillow has a medium one with no fixed version yet.
+**pyarrow 26.0.1 in the lock.** Earlier versions carry a Brotli decoder with a
+critical flaw (CVE-2026-111497). The fixed version needs numpy 2, so the old
+limit kept it from working beside WaveRider. proteusPy, in the `bench` extra,
+brings pyarrow in.
+
+**A smaller setup for working on the viewer.** The `viz` dependency group no
+longer installs Jupyter, which nothing here used. That removes 76 packages,
+among them bleach, which has an open security alert and no fixed version. The
+viewer works as before.
 
 ## Upgrading
 
-Nothing to do. If you work from a clone, run `poetry install` to get the new
-versions.
+Upgrade with `pip install -U waverider`. If you use the `bench` extra, also run
+`pip install -U pyarrow numpy`.
 
 ---
 
