@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.17.2] - 2026-12-29
+
 ### Security
 
 - **pyarrow 26.0.1** in the lock, for CVE-2026-111497 (critical), a flaw in
@@ -18,6 +20,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **numpy 2 is allowed.** The requirement goes from `numpy>=1.26,<2` to
   `numpy>=1.26,<3`, and the lock moves from 1.26.4 to 2.2.6. The fixed
   pyarrow needs numpy 2, so the `bench` extra could not use it before.
+- The lock carries quiltwright 0.17.1.
 
 ## [0.17.1] - 2026-12-29
 
